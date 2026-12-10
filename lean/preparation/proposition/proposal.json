@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove both implications for every $x,y,z,n\\in\\mathbb{Z}_{\\ge 0}$.",
+      "id": "domain-and-quantifiers",
+      "lean_fragment": "∀ x y z n : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A move either strictly reduces one pile",
+      "id": "strict-reductions",
+      "lean_fragment": "{q | (∃ u, u < x ∧ q = (u, y, z)) ∨\n    (∃ v, v < y ∧ q = (x, v, z)) ∨\n    (∃ w, w < z ∧ q = (x, y, w)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "amalgamates two piles that each contain at least two stones. An amalgamation puts their sum in either of the two selected coordinates, sets the other selected coordinate to zero, and leaves the third coordinate unchanged.",
+      "id": "restricted-amalgamations",
+      "lean_fragment": "(2 ≤ x ∧ 2 ≤ y ∧ (q = (x + y, 0, z) ∨ q = (0, x + y, z))) ∨\n    (2 ≤ y ∧ 2 ≤ z ∧ (q = (x, y + z, 0) ∨ q = (x, 0, y + z))) ∨\n    (2 ≤ x ∧ 2 ≤ z ∧ (q = (x + z, y, 0) ∨ q = (0, y, x + z)))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "defined as the least nonnegative integer missing from the set of Grundy numbers of its legal options.",
+      "id": "grundy-mex",
+      "lean_fragment": "noncomputable def ManabeRestrictedAmalgamationNim.mex (values : Set ℕ) : ℕ :=\n  sInf {g : ℕ | g ∉ values}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $g(x,y,z)$ be the Grundy number of this game position",
+      "id": "grundy-recursion",
+      "lean_fragment": "noncomputable def ManabeRestrictedAmalgamationNim.grundy (x y z : ℕ) : ℕ :=\n  mex {g | ∃ q ∈ move x y z,\n    g = if size q.1 q.2.1 q.2.2 < size x y z then\n      ManabeRestrictedAmalgamationNim.grundy q.1 q.2.1 q.2.2 else 0}\ntermination_by size x y z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\text{(i)}\\quad g(x,y,z)=2n\n&\\ \\Longrightarrow\\ x\\oplus y\\oplus z\\in\\{2n,2n+1\\},\\\\",
+      "id": "conjecture-1-i",
+      "lean_fragment": "(grundy x y z = 2 * n → x ^^^ y ^^^ z = 2 * n ∨ x ^^^ y ^^^ z = 2 * n + 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\text{(ii)}\\quad g(x,y,z)=2n+1\n&\\ \\Longrightarrow\\ x\\oplus y\\oplus z\\in\\{2n,2n+1\\}.",
+      "id": "conjecture-1-ii",
+      "lean_fragment": "(grundy x y z = 2 * n + 1 → x ^^^ y ^^^ z = 2 * n ∨ x ^^^ y ^^^ z = 2 * n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-01885143c1aec4f803b4c032c33e29d1466bf7b1",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the six classes of legal successors and their Grundy recurrence. It asks for both parity implications at every position and natural index.",
+      "credit": "Hikaru Manabe posed Conjecture 1(i) and (ii) in arXiv:2411.14488v1. TrureTuring proves both clauses in the fixed declaration D5.S0.Certificates.Games.ManabeRestrictedAmalgamationNim.result.",
+      "motivation": "Manabe asks how restricted amalgamation affects the Grundy number for three piles. The two clauses specify agreement with ordinary Nim above the least significant binary digit.",
+      "statement": "Consider the normal-play game of restricted amalgamation Nim on three piles of sizes $x,y,z\\in\\mathbb{Z}_{\\ge 0}$. A move either strictly reduces one pile or amalgamates two piles that each contain at least two stones. An amalgamation puts their sum in either of the two selected coordinates, sets the other selected coordinate to zero, and leaves the third coordinate unchanged.\n\nLet $g(x,y,z)$ be the Grundy number of this game position, defined as the least nonnegative integer missing from the set of Grundy numbers of its legal options. Write $\\oplus$ for bitwise XOR. Prove both implications for every $x,y,z,n\\in\\mathbb{Z}_{\\ge 0}$.\n\n$$\n\\begin{aligned}\n\\text{(i)}\\quad g(x,y,z)=2n\n&\\ \\Longrightarrow\\ x\\oplus y\\oplus z\\in\\{2n,2n+1\\},\\\\\n\\text{(ii)}\\quad g(x,y,z)=2n+1\n&\\ \\Longrightarrow\\ x\\oplus y\\oplus z\\in\\{2n,2n+1\\}.\n\\end{aligned}\n$$",
+      "title": "Manabe’s restricted amalgamation Nim conjecture (Conjecture 1)"
+    },
+    "zh": {
+      "contribution": "形式化目标保留六类合法后继及其 Grundy 递推，并要求在所有三堆局面和自然数指标下证明偶数与奇数两条蕴含。",
+      "credit": "Hikaru Manabe 在 arXiv:2411.14488v1 中提出猜想 1 的两问。两问的既有形式化证明见 TrureTuring 的固定声明 D5.S0.Certificates.Games.ManabeRestrictedAmalgamationNim.result。",
+      "motivation": "Manabe 考察受限合并对三堆 Nim 的 Grundy 数有何影响。两条蕴含断言其最低位以上的各个二进制位都与普通 Nim 和相同。",
+      "statement": "考虑三堆受限合并 Nim 的正常玩法。局面 $(x,y,z)$ 的三堆石子数均为非负整数。每次可以从一堆取走至少一颗石子，或选择各有至少两颗石子的两堆合并。合并时可以把总数放在所选的任一坐标，将另一所选坐标置零，第三个坐标保持原值。\n\n设 $g(x,y,z)$ 为该局面的 Grundy 数，即所有合法后继局面的 Grundy 数中未出现的最小非负整数。以 $\\oplus$ 表示按位异或。证明对所有 $x,y,z,n\\in\\mathbb{Z}_{\\ge 0}$，下列两条蕴含均成立。\n\n$$\n\\begin{aligned}\n\\text{(i)}\\quad g(x,y,z)=2n\n&\\ \\Longrightarrow\\ x\\oplus y\\oplus z\\in\\{2n,2n+1\\},\\\\\n\\text{(ii)}\\quad g(x,y,z)=2n+1\n&\\ \\Longrightarrow\\ x\\oplus y\\oplus z\\in\\{2n,2n+1\\}.\n\\end{aligned}\n$$",
+      "title": "Hikaru Manabe 的受限合并 Nim 猜想（猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-012419-95F4-ManabeRestrictedAmalgamationNimConjecture1",
+  "review_scope": {
+    "boundary_cases": "An empty pile has no strict reduction. Selected pile sizes zero and one cannot merge. Size two qualifies, and both implications include the index zero.",
+    "correspondence": {
+      "conclusion": "Under either antecedent the bitwise XOR of the three pile sizes belongs to the pair consisting of 2n and 2n+1.",
+      "correspondence": "The two implication directions and the shared pair are present in both language fields, the frozen manuscript formula, and the conjunction in wishpool_target_prop.",
+      "definitions": "Definitions 4 and 5 on pages 2 and 3 specify one-pile reductions and restricted pairwise mergers. The target uses mex of successor values for the Grundy number.",
+      "hypotheses": "The pile sizes and n are arbitrary nonnegative integers. Parts (i) and (ii) assume Grundy equality to 2n and 2n+1, respectively.",
+      "reviewer": "site-review-q77WiBM9u9_pA-uocdwJ8YcamtIBG2F4pBl0CsFSfCI",
+      "scope": "The statement covers the full two-part conjecture for the restricted game in the 2024 preprint. Section 1 discusses the distinct unrestricted P-position problem.",
+      "source_statement": "Manabe’s Conjecture 1(i) and (ii), Section 3, page 14 of arXiv:2411.14488v1, concerns the Grundy numbers of the restricted three-pile game."
+    },
+    "dependencies": "The statement uses Mathlib and its own move, measure and mex definitions. The cited TrureTuring declaration gives a subsequent proof of the two implications.",
+    "domains": "The ordered triple of pile sizes, the Grundy value, the index n, and the XOR values all use natural numbers inclusive of zero.",
+    "nonvacuity": "The empty position has Grundy number zero. A position with only one stone has the empty position as its sole option and thus has Grundy number one.",
+    "preparer": "site-publication-01885143c1aec4f803b4c032c33e29d1466bf7b1",
+    "reviewer": "site-review-q77WiBM9u9_pA-uocdwJ8YcamtIBG2F4pBl0CsFSfCI",
+    "source_sha256": "dccd771e906135ae03ab53e2114098cb2835c28963c716aae31b4e96d7023ee2",
+    "target_digest": "bdaa6e82efd8f62406e860217bec3a37799cce47115c30734ca365808cf1a233"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hikaru Manabe"
+    ],
+    "locator": "§3, Conjecture 1(i)–(ii), p. 14 of arXiv:2411.14488v1. §2, Definitions 4–5, pp. 2–3. The six sets of options appear in (1)–(6) on p. 3.",
+    "path": "README.md",
+    "prior_credit": "Hikaru Manabe posed both implications in the cited preprint. TrureTuring's D5.S0.Certificates.Games.ManabeRestrictedAmalgamationNim.result at 127a4c4469f9961df7d842b65d95551a569210a7 proves both implications for every position.",
+    "revision": "01885143c1aec4f803b4c032c33e29d1466bf7b1",
+    "sha256": "dccd771e906135ae03ab53e2114098cb2835c28963c716aae31b4e96d7023ee2"
+  },
+  "source_digest": "dccd771e906135ae03ab53e2114098cb2835c28963c716aae31b4e96d7023ee2",
+  "sources": {
+    "README.md": {
+      "sha256": "dccd771e906135ae03ab53e2114098cb2835c28963c716aae31b4e96d7023ee2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- Game definitions adapted from TrureTuring's ManabeRestrictedAmalgamationNim.lean\n   at 127a4c4469f9961df7d842b65d95551a569210a7. -/\n\n/-- The minimum natural number missing from the set of option values. -/\nnoncomputable def ManabeRestrictedAmalgamationNim.mex (values : Set ℕ) : ℕ :=\n  sInf {g : ℕ | g ∉ values}\n\n/-- The union of the six sets of options in Definition 5. -/\ndef ManabeRestrictedAmalgamationNim.move (x y z : ℕ) : Set (ℕ × ℕ × ℕ) :=\n  {q | (∃ u, u < x ∧ q = (u, y, z)) ∨\n    (∃ v, v < y ∧ q = (x, v, z)) ∨\n    (∃ w, w < z ∧ q = (x, y, w)) ∨\n    (2 ≤ x ∧ 2 ≤ y ∧ (q = (x + y, 0, z) ∨ q = (0, x + y, z))) ∨\n    (2 ≤ y ∧ 2 ≤ z ∧ (q = (x, y + z, 0) ∨ q = (x, 0, y + z))) ∨\n    (2 ≤ x ∧ 2 ≤ z ∧ (q = (x + z, y, 0) ∨ q = (0, y, x + z)))}\n\n/-- The total number of stones plus the number of nonempty piles. -/\ndef ManabeRestrictedAmalgamationNim.size (x y z : ℕ) : ℕ :=\n  x + y + z + (if x = 0 then 0 else 1) + (if y = 0 then 0 else 1) + (if z = 0 then 0 else 1)\n\nopen ManabeRestrictedAmalgamationNim (mex move size)\n\n/-- The Grundy number is the mex of the option values. Each legal move lowers the measure. -/\nnoncomputable def ManabeRestrictedAmalgamationNim.grundy (x y z : ℕ) : ℕ :=\n  mex {g | ∃ q ∈ move x y z,\n    g = if size q.1 q.2.1 q.2.2 < size x y z then\n      ManabeRestrictedAmalgamationNim.grundy q.1 q.2.1 q.2.2 else 0}\ntermination_by size x y z\n\nopen ManabeRestrictedAmalgamationNim (grundy)\n\n/-- Manabe's Conjecture 1, parts (i) and (ii). -/\ndef wishpool_target_prop : Prop :=\n  ∀ x y z n : ℕ,\n    (grundy x y z = 2 * n → x ^^^ y ^^^ z = 2 * n ∨ x ^^^ y ^^^ z = 2 * n + 1) ∧\n    (grundy x y z = 2 * n + 1 → x ^^^ y ^^^ z = 2 * n ∨ x ^^^ y ^^^ z = 2 * n + 1)\n",
+    "state": "preparing",
+    "target_digest": "bdaa6e82efd8f62406e860217bec3a37799cce47115c30734ca365808cf1a233"
+  },
+  "target_id": "proposition"
+}

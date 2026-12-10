@@ -24,6 +24,30 @@
           "value": "猜想断言 Grundy 数与普通 Nim 和在最低位以上的每一个二进制位都相同。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty pile has no strict reduction. Selected pile sizes zero and one cannot merge. Size two qualifies, and both implications include the index zero.",
+        "correspondence": {
+          "conclusion": "Under either antecedent the bitwise XOR of the three pile sizes belongs to the pair consisting of 2n and 2n+1.",
+          "correspondence": "The two implication directions and the shared pair are present in both language fields, the frozen manuscript formula, and the conjunction in wishpool_target_prop.",
+          "definitions": "Definitions 4 and 5 on pages 2 and 3 specify one-pile reductions and restricted pairwise mergers. The target uses mex of successor values for the Grundy number.",
+          "hypotheses": "The pile sizes and n are arbitrary nonnegative integers. Parts (i) and (ii) assume Grundy equality to 2n and 2n+1, respectively.",
+          "reviewer": "site-review-q77WiBM9u9_pA-uocdwJ8YcamtIBG2F4pBl0CsFSfCI",
+          "scope": "The statement covers the full two-part conjecture for the restricted game in the 2024 preprint. Section 1 discusses the distinct unrestricted P-position problem.",
+          "source_statement": "Manabe’s Conjecture 1(i) and (ii), Section 3, page 14 of arXiv:2411.14488v1, concerns the Grundy numbers of the restricted three-pile game."
+        },
+        "dependencies": "The statement uses Mathlib and its own move, measure and mex definitions. The cited TrureTuring declaration gives a subsequent proof of the two implications.",
+        "domains": "The ordered triple of pile sizes, the Grundy value, the index n, and the XOR values all use natural numbers inclusive of zero.",
+        "evidence": {
+          "audit_sha256": "8575aa624c19156da29ec4bc4c09d617f85d57258c6fa90ae97aba08dddbdd3c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e01c748f89a6e81bafc26e3c9ba26619d7ca8a09c509b0e9d02e7535aece67e9"
+        },
+        "nonvacuity": "The empty position has Grundy number zero. A position with only one stone has the empty position as its sole option and thus has Grundy number one.",
+        "preparer": "site-publication-01885143c1aec4f803b4c032c33e29d1466bf7b1",
+        "reviewer": "site-review-q77WiBM9u9_pA-uocdwJ8YcamtIBG2F4pBl0CsFSfCI",
+        "source_sha256": "dccd771e906135ae03ab53e2114098cb2835c28963c716aae31b4e96d7023ee2",
+        "target_digest": "bdaa6e82efd8f62406e860217bec3a37799cce47115c30734ca365808cf1a233"
+      },
       "source": {
         "authors": [
           "Hikaru Manabe"
@@ -34,7 +58,7 @@
         "revision": "01885143c1aec4f803b4c032c33e29d1466bf7b1",
         "sha256": "dccd771e906135ae03ab53e2114098cb2835c28963c716aae31b4e96d7023ee2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bdaa6e82efd8f62406e860217bec3a37799cce47115c30734ca365808cf1a233"
     }
   }

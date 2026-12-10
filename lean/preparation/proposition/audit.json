@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean naturals contain zero, so empty piles and the block indexed by zero are in scope.",
+      "clause": "domain-and-quantifiers",
+      "conclusion": "The universal binder covers the conjunction, requiring both source implications at every eligible position.",
+      "definitions": "A position is an ordered triple of nonnegative pile sizes. The fourth variable n indexes an adjacent pair.",
+      "dependencies": "The binder uses ℕ for move coordinates, the recursive Grundy value, and the parity-block index.",
+      "hypotheses": "All triples of natural numbers are eligible. Each implication assumes its own equality of the Grundy value.",
+      "nonvacuity": "The all-empty position is in the range of the quantifier and has no legal moves under Definition 5.",
+      "quantifiers": "Definition 5 gives the domain of the three coordinates and Conjecture 1 quantifies n. The Lean binder universally quantifies all four variables.",
+      "scope_and_credit": "This domain comes from Hikaru Manabe’s Definition 5 and Conjecture 1 in the November 2024 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero pile admits no reduction. Any positive pile can be reduced to size zero.",
+      "clause": "strict-reductions",
+      "conclusion": "A reduction changes the chosen coordinate and preserves the other two sizes in each of the three cases.",
+      "definitions": "The first three disjuncts give (u,y,z), (x,v,z) and (x,y,w), in the order of Definition 5 formulas (1) through (3).",
+      "dependencies": "The reduction moves use natural-number strict inequalities and equality of triples.",
+      "hypotheses": "Each selected replacement is strictly smaller than the old pile size and stays within the nonnegative integer domain.",
+      "nonvacuity": "The first alternative occurs for (1,0,0), for which (0,0,0) is a legal option.",
+      "quantifiers": "For each natural triple u, v and w are separate existential choices for the new size of a selected pile.",
+      "scope_and_credit": "Manabe retains ordinary Nim reductions in Definitions 4 and 5 and uses them in the three-pile game.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A selected size of two qualifies, and a selected size of zero or one bars the merger. The third pile can be empty.",
+      "clause": "restricted-amalgamations",
+      "conclusion": "Each placement assigns the sum to one selected coordinate and zero to the other, preserving the unselected coordinate.",
+      "definitions": "The final three disjuncts give the pairs (x,y), (y,z), and (x,z) from Definition 5 formulas (4), (5), and (6).",
+      "dependencies": "The disjuncts use Nat addition, keeping the stone total fixed while decreasing the number of nonempty piles by one.",
+      "hypotheses": "Each selected pile is at least two. The untouched coordinate can have any natural size.",
+      "nonvacuity": "The position (2,2,0) admits both mergers (4,0,0) and (0,4,0), which occur in the first merge alternative.",
+      "quantifiers": "The move set considers each of the three pairs on an arbitrary triple and allows two placements for each qualifying pair.",
+      "scope_and_credit": "Manabe’s Definition 4 gives the restriction. Definition 5 gives the coordinate placements for the restricted game.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-empty position has an empty option-value set, making the least excluded natural number zero.",
+      "clause": "grundy-mex",
+      "conclusion": "The complement is nonempty and its infimum is the smallest natural value missing from the option-value set.",
+      "definitions": "The frozen mex takes the natural infimum of the complement of the set of option values.",
+      "dependencies": "Mathlib’s natural infimum on a set of natural numbers expresses the minimum excluded value in the frozen file.",
+      "hypotheses": "Each size has finitely many smaller replacements, and at most six additional triples are produced by mergers.",
+      "nonvacuity": "A finite set of natural numbers always omits some natural number, so the minimum is defined for every position.",
+      "quantifiers": "For a fixed position the mex ranges over natural values, and an option value comes from a legal successor.",
+      "scope_and_credit": "Manabe’s conjecture uses the usual impartial-game Grundy number, with its minimum-excluded convention made explicit here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A terminal position has no successors. Reducing a nonempty pile to zero strictly decreases both terms of the measure.",
+      "clause": "grundy-recursion",
+      "conclusion": "Every legal option takes the recursive branch, so the equation uses exactly the Grundy values of the legal successors.",
+      "definitions": "The measure sums the stone total and the number of nonempty piles. Recursion uses the three successor coordinates.",
+      "dependencies": "The local move, size and mex definitions give the same moves, measure and mathematical recurrence cited by the upstream claim.",
+      "hypotheses": "A reduction lowers the stone total and cannot increase the nonempty count. A merger preserves the stone total and lowers that count by one.",
+      "nonvacuity": "The natural-valued measure strictly decreases for every legal move, giving a well-founded game with finite play.",
+      "quantifiers": "The recursive function applies to every natural triple, with option values obtained from members of the legal move set.",
+      "scope_and_credit": "The measure implements the Grundy number for Manabe’s Definitions 4 and 5 and adds no assumption to either implication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the antecedent is Grundy number zero and the pair of allowed XOR values is zero and one.",
+      "clause": "conjecture-1-i",
+      "conclusion": "The XOR equals 2n or 2n+1. The membership notation in the manuscript expresses the same disjunction.",
+      "definitions": "The left-hand function is the restricted-game Grundy number. The right-hand expression is the ordered triple’s pile XOR.",
+      "dependencies": "The clause uses the frozen Grundy function and Nat.xor, and natural multiplication and addition in the two allowed values.",
+      "hypotheses": "Part (i) assumes that the Grundy number of the chosen position equals the even integer 2n.",
+      "nonvacuity": "The all-empty position has Grundy number zero by mex of the empty option set, attaining the even antecedent.",
+      "quantifiers": "For every natural triple and every natural n, the first implication is included in the conjunction of the target proposition.",
+      "scope_and_credit": "This is part (i) of Hikaru Manabe’s Conjecture 1. The fixed TrureTuring declaration supplies the subsequent formal proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the hypothesis permits Grundy number one, and the allowed XOR values are zero and one.",
+      "clause": "conjecture-1-ii",
+      "conclusion": "The conclusion puts the XOR in the pair {2n, 2n+1}, matching the two equalities in the Lean disjunction.",
+      "definitions": "The value on the left is the restricted-game Grundy number. The right-hand expression takes bitwise XOR of the same three piles.",
+      "dependencies": "The second conjunct uses the same local Grundy function and natural XOR as the first, with the odd equality as antecedent.",
+      "hypotheses": "Part (ii) assumes that the Grundy number of the chosen position equals the odd integer 2n+1.",
+      "nonvacuity": "At (1,0,0) the sole option is the empty position of value zero, so the Grundy number is one and attains the odd antecedent.",
+      "quantifiers": "The same universal binder covers every natural position and index in the second implication, with its own antecedent.",
+      "scope_and_credit": "This is part (ii) of Manabe’s Conjecture 1. The fixed TrureTuring theorem supplies the proof of both original parts.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e01c748f89a6e81bafc26e3c9ba26619d7ca8a09c509b0e9d02e7535aece67e9",
+  "repository": "lean4human/L4H-20261210-012419-95F4-ManabeRestrictedAmalgamationNimConjecture1",
+  "reviewer_operation": "site-review-q77WiBM9u9_pA-uocdwJ8YcamtIBG2F4pBl0CsFSfCI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen domain, six classes of legal options, and mex recurrence give the game of Definitions 4 and 5 for every natural triple. Both implications in Section 3 appear, with their original directions, n including zero, and the shared pair of XOR values. The frozen manuscript and Lean excerpts cover these obligations. Theorem 2 concerns the restricted game’s P-positions, while Section 1 discusses the unrestricted game.",
+  "source_digest": "dccd771e906135ae03ab53e2114098cb2835c28963c716aae31b4e96d7023ee2",
+  "target_id": "proposition"
+}

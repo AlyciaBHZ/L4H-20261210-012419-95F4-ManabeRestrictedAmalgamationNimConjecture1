@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-012419-95F4-ManabeRestrictedAmalgamationNimConjecture1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider the normal-play game of restricted amalgamation Nim on three piles of sizes $x,y,z\\in\\mathbb{Z}_{\\ge 0}$. A move either strictly reduces one pile or amalgamates two piles that each contain at least two stones. An amalgamation puts their sum in either of the two selected coordinates, sets the other selected coordinate to zero, and leaves the third coordinate unchanged.\n\nLet $g(x,y,z)$ be the Grundy number of this game position, defined as the least nonnegative integer missing from the set of Grundy numbers of its legal options. Write $\\oplus$ for bitwise XOR. Prove both implications for every $x,y,z,n\\in\\mathbb{Z}_{\\ge 0}$.\n\n$$\n\\begin{aligned}\n\\text{(i)}\\quad g(x,y,z)=2n\n&\\ \\Longrightarrow\\ x\\oplus y\\oplus z\\in\\{2n,2n+1\\},\\\\\n\\text{(ii)}\\quad g(x,y,z)=2n+1\n&\\ \\Longrightarrow\\ x\\oplus y\\oplus z\\in\\{2n,2n+1\\}.\n\\end{aligned}\n$$",
+          "title": "Manabe’s restricted amalgamation Nim conjecture (Conjecture 1)",
+          "value": "The conjecture says that the Grundy number agrees with the usual Nim sum in every bit above the least significant bit."
+        },
+        "zh": {
+          "statement": "考虑三堆受限合并 Nim 的正常玩法。局面 $(x,y,z)$ 的三堆石子数均为非负整数。每次可以从一堆取走至少一颗石子，或选择各有至少两颗石子的两堆合并。合并时可以把总数放在所选的任一坐标，将另一所选坐标置零，第三个坐标保持原值。\n\n设 $g(x,y,z)$ 为该局面的 Grundy 数，即所有合法后继局面的 Grundy 数中未出现的最小非负整数。以 $\\oplus$ 表示按位异或。证明对所有 $x,y,z,n\\in\\mathbb{Z}_{\\ge 0}$，下列两条蕴含均成立。\n\n$$\n\\begin{aligned}\n\\text{(i)}\\quad g(x,y,z)=2n\n&\\ \\Longrightarrow\\ x\\oplus y\\oplus z\\in\\{2n,2n+1\\},\\\\\n\\text{(ii)}\\quad g(x,y,z)=2n+1\n&\\ \\Longrightarrow\\ x\\oplus y\\oplus z\\in\\{2n,2n+1\\}.\n\\end{aligned}\n$$",
+          "title": "Hikaru Manabe 的受限合并 Nim 猜想（猜想 1）",
+          "value": "猜想断言 Grundy 数与普通 Nim 和在最低位以上的每一个二进制位都相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hikaru Manabe"
+        ],
+        "locator": "§3, Conjecture 1(i)–(ii), p. 14 of arXiv:2411.14488v1. §2, Definitions 4–5, pp. 2–3. The six sets of options appear in (1)–(6) on p. 3.",
+        "path": "README.md",
+        "prior_credit": "Hikaru Manabe posed both implications in the cited preprint. TrureTuring's D5.S0.Certificates.Games.ManabeRestrictedAmalgamationNim.result at 127a4c4469f9961df7d842b65d95551a569210a7 proves both implications for every position.",
+        "revision": "01885143c1aec4f803b4c032c33e29d1466bf7b1",
+        "sha256": "dccd771e906135ae03ab53e2114098cb2835c28963c716aae31b4e96d7023ee2"
+      },
+      "state": "preparing",
+      "target_digest": "bdaa6e82efd8f62406e860217bec3a37799cce47115c30734ca365808cf1a233"
+    }
+  }
 }
